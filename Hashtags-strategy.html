@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVM Smiles — Complete Hashtag Strategy Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=JetBrains+Mono:wght@400;600&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a237e;
+  --navy-light: #283593;
+  --red: #d32f2f;
+  --gold: #c9a84c;
+  --cream: #fdf8ef;
+  --white: #fff;
+  --g50: #f8f9fa;
+  --g100: #f1f3f5;
+  --g200: #e9ecef;
+  --g300: #dee2e6;
+  --g500: #868e96;
+  --g700: #495057;
+  --g900: #212529;
+  --ig: #e1306c;
+  --fb: #1877f2;
+  --tw: #000000;
+  --yt: #ff0000;
+  --ggl: #4285f4;
+  --li: #0a66c2;
+  --wa: #25d366;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'DM Sans',sans-serif;background:var(--g50);color:var(--g900);line-height:1.6;-webkit-font-smoothing:antialiased}
+
+.hero{background:linear-gradient(135deg,var(–navy) 0%,#0d47a1 100%);color:white;padding:50px 24px 60px;text-align:center;position:relative;overflow:hidden}
+.hero::after{content:’#’;position:absolute;right:-20px;bottom:-40px;font-size:300px;font-weight:900;opacity:0.04;font-family:‘JetBrains Mono’,monospace}
+.hero h1{font-family:‘DM Serif Display’,serif;font-size:clamp(28px,4vw,48px)}
+.hero h1 span{color:var(–gold)}
+.hero p{color:rgba(255,255,255,0.7);margin-top:10px;font-size:16px}
+.badge{display:inline-block;background:rgba(201,168,76,0.2);border:1px solid var(–gold);color:var(–gold);font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:5px 18px;border-radius:30px;margin-bottom:16px}
+
+.container{max-width:1100px;margin:0 auto;padding:32px 20px 80px}
+
+/* Platform tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:32px;position:sticky;top:0;background:var(–g50);padding:12px 0;z-index:10}
+.tab{padding:10px 20px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;border:2px solid var(–g200);background:var(–white);transition:all 0.2s;display:flex;align-items:center;gap:6px}
+.tab:hover{border-color:var(–g300);transform:translateY(-1px)}
+.tab.active{color:white;border-color:transparent}
+.tab[data-p=“instagram”].active{background:var(–ig)}
+.tab[data-p=“facebook”].active{background:var(–fb)}
+.tab[data-p=“twitter”].active{background:var(–tw)}
+.tab[data-p=“youtube”].active{background:var(–yt)}
+.tab[data-p=“google”].active{background:var(–ggl)}
+.tab[data-p=“linkedin”].active{background:var(–li)}
+.tab[data-p=“all”].active{background:var(–navy)}
+
+.platform{display:none;animation:fadeIn 0.3s ease}
+.platform.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+
+/* Section headers */
+.section-head{display:flex;align-items:center;gap:12px;margin:28px 0 14px}
+.section-head .dot{width:10px;height:10px;border-radius:50%;flex-shrink:0}
+.section-head h3{font-size:16px;font-weight:700;color:var(–g900)}
+.section-head .count{font-size:12px;font-weight:600;color:var(–g500);margin-left:auto}
+
+/* Hashtag chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.chip{display:inline-block;padding:6px 14px;border-radius:8px;font-family:‘JetBrains Mono’,monospace;font-size:12px;font-weight:600;cursor:pointer;transition:all 0.15s;border:1px solid var(–g200);background:var(–white);color:var(–g700)}
+.chip:hover{background:var(–navy);color:white;border-color:var(–navy)}
+.chip.copied{background:#2e7d32;color:white;border-color:#2e7d32}
+.chip.branded{background:rgba(201,168,76,0.1);border-color:var(–gold);color:#8d7620}
+.chip.branded:hover{background:var(–gold);color:white}
+.chip.local{background:rgba(26,35,126,0.05);border-color:rgba(26,35,126,0.2);color:var(–navy)}
+.chip.local:hover{background:var(–navy);color:white}
+.chip.service{background:rgba(211,47,47,0.05);border-color:rgba(211,47,47,0.2);color:var(–red)}
+.chip.service:hover{background:var(–red);color:white}
+.chip.trending{background:rgba(46,125,50,0.05);border-color:rgba(46,125,50,0.2);color:#2e7d32}
+.chip.trending:hover{background:#2e7d32;color:white}
+
+/* Copy-all box */
+.copy-box{background:var(–white);border:1px solid var(–g200);border-radius:12px;padding:20px;margin:20px 0;position:relative}
+.copy-box h4{font-size:14px;font-weight:700;margin-bottom:8px;color:var(–navy)}
+.copy-box .tags{font-family:‘JetBrains Mono’,monospace;font-size:11.5px;line-height:1.8;color:var(–g700);word-break:break-word}
+.copy-btn{position:absolute;top:16px;right:16px;padding:6px 16px;border-radius:8px;border:1px solid var(–g200);background:var(–white);font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;color:var(–g700)}
+.copy-btn:hover{background:var(–navy);color:white;border-color:var(–navy)}
+.copy-btn.done{background:#2e7d32;color:white;border-color:#2e7d32}
+
+/* Tips card */
+.tip-card{background:linear-gradient(135deg,rgba(26,35,126,0.04),rgba(201,168,76,0.06));border:1px solid var(–g200);border-radius:12px;padding:20px;margin:24px 0}
+.tip-card h4{font-size:15px;font-weight:700;color:var(–navy);margin-bottom:8px}
+.tip-card p,.tip-card li{font-size:13px;color:var(–g700);line-height:1.7}
+.tip-card ul{list-style:none;margin-top:8px}
+.tip-card ul li{padding:3px 0 3px 20px;position:relative}
+.tip-card ul li::before{content:‘✦’;position:absolute;left:0;color:var(–gold);font-size:10px}
+
+/* Stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin:20px 0}
+.stat{background:var(–white);border:1px solid var(–g200);border-radius:10px;padding:16px;text-align:center}
+.stat .num{font-family:‘DM Serif Display’,serif;font-size:24px;color:var(–navy)}
+.stat .lbl{font-size:11px;color:var(–g500);font-weight:600;margin-top:2px}
+
+@media(max-width:768px){
+.tabs{gap:6px}
+.tab{padding:8px 14px;font-size:12px}
+.stats{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">2026 Hashtag Playbook</div>
+  <h1>#AVM<span>Smiles</span> Hashtag Strategy</h1>
+  <p>Platform-specific hashtags for Instagram, Facebook, X/Twitter, YouTube, Google, and LinkedIn — researched and optimized for dental clinic marketing in Coimbatore</p>
+</div>
+
+<div class="container">
+
+  <div class="stats">
+    <div class="stat"><div class="num">250+</div><div class="lbl">Total Hashtags</div></div>
+    <div class="stat"><div class="num">6</div><div class="lbl">Platforms</div></div>
+    <div class="stat"><div class="num">5</div><div class="lbl">Locations</div></div>
+    <div class="stat"><div class="num">8</div><div class="lbl">Service Categories</div></div>
+  </div>
+
+  <div class="tip-card">
+    <h4>📋 How To Use This Guide</h4>
+    <p>Click any hashtag to copy it. Use the "Copy All" button in each set to grab a ready-to-paste group. Each platform section has the recommended count, mix strategy, and ready-made sets for different post types.</p>
+    <ul>
+      <li><span style="color:var(--gold);font-weight:700">Gold</span> = Branded (AVM Smiles specific)</li>
+      <li><span style="color:var(--navy);font-weight:700">Navy</span> = Local / Location (Coimbatore + areas)</li>
+      <li><span style="color:var(--red);font-weight:700">Red</span> = Service-specific (treatments)</li>
+      <li><span style="color:#2e7d32;font-weight:700">Green</span> = Trending / High-volume</li>
+      <li><span style="color:var(--g700);font-weight:700">Gray</span> = General dental</li>
+    </ul>
+  </div>
+
+  <!-- TABS -->
+
+  <div class="tabs" id="tabs">
+    <div class="tab active" data-p="all">📋 All Platforms</div>
+    <div class="tab" data-p="instagram">📸 Instagram</div>
+    <div class="tab" data-p="facebook">📘 Facebook</div>
+    <div class="tab" data-p="twitter">𝕏 X / Twitter</div>
+    <div class="tab" data-p="youtube">🎬 YouTube</div>
+    <div class="tab" data-p="google">🔍 Google</div>
+    <div class="tab" data-p="linkedin">💼 LinkedIn</div>
+  </div>
+
+  <!-- ==================== ALL PLATFORMS ==================== -->
+
+  <div class="platform active" id="all">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--navy);margin-bottom:6px">Universal Hashtag Library</h2>
+    <p style="color:var(--g500);font-size:14px;margin-bottom:20px">Master list organized by category — use across all platforms with recommended counts per platform</p>
+
+```
+<!-- BRANDED -->
+<div class="section-head"><div class="dot" style="background:var(--gold)"></div><h3>🏷 Branded — AVM Smiles</h3><span class="count">12 tags</span></div>
+<div class="chips">
+  <span class="chip branded">#AVMSmiles</span>
+  <span class="chip branded">#AVMSmilesCoimbatore</span>
+  <span class="chip branded">#AVMSmilesDental</span>
+  <span class="chip branded">#AVMSmilesDentalWellness</span>
+  <span class="chip branded">#YourSmileOurCare</span>
+  <span class="chip branded">#SmileWithAVM</span>
+  <span class="chip branded">#AVMSmilesCBE</span>
+  <span class="chip branded">#AVMDentalCare</span>
+  <span class="chip branded">#AVMSmilesFamily</span>
+  <span class="chip branded">#AVMSmilesTransformation</span>
+  <span class="chip branded">#AVMSmilesReview</span>
+  <span class="chip branded">#AVMSmilesOffer</span>
+</div>
+
+<!-- LOCAL / LOCATION -->
+<div class="section-head"><div class="dot" style="background:var(--navy)"></div><h3>📍 Location — Coimbatore & Areas</h3><span class="count">30 tags</span></div>
+<div class="chips">
+  <span class="chip local">#Coimbatore</span>
+  <span class="chip local">#CoimbatoreDentist</span>
+  <span class="chip local">#CoimbatoreDentalClinic</span>
+  <span class="chip local">#DentalClinicCoimbatore</span>
+  <span class="chip local">#DentistCoimbatore</span>
+  <span class="chip local">#BestDentistCoimbatore</span>
+  <span class="chip local">#DentalCareCoimbatore</span>
+  <span class="chip local">#CoimbatoreDentalCare</span>
+  <span class="chip local">#CoimbatoreDoctor</span>
+  <span class="chip local">#CoimbatoreHealthcare</span>
+  <span class="chip local">#Thudiyalur</span>
+  <span class="chip local">#ThudiyalurDentist</span>
+  <span class="chip local">#DentalClinicThudiyalur</span>
+  <span class="chip local">#Saravanampatti</span>
+  <span class="chip local">#SaravanampattiDentist</span>
+  <span class="chip local">#DentalClinicSaravanampatti</span>
+  <span class="chip local">#RSPuram</span>
+  <span class="chip local">#RSPuramDentist</span>
+  <span class="chip local">#DentalClinicRSPuram</span>
+  <span class="chip local">#Vadavalli</span>
+  <span class="chip local">#VadavalliDentist</span>
+  <span class="chip local">#DentalClinicVadavalli</span>
+  <span class="chip local">#Ganapathy</span>
+  <span class="chip local">#GanapathyDentist</span>
+  <span class="chip local">#DentalClinicGanapathy</span>
+  <span class="chip local">#TamilNadu</span>
+  <span class="chip local">#TamilNaduDentist</span>
+  <span class="chip local">#CovaiDentist</span>
+  <span class="chip local">#Kovai</span>
+  <span class="chip local">#CoimbatoreCity</span>
+</div>
+
+<!-- SERVICE SPECIFIC -->
+<div class="section-head"><div class="dot" style="background:var(--red)"></div><h3>🦷 Service-Specific</h3><span class="count">48 tags</span></div>
+<div class="chips">
+  <span class="chip service">#DentalImplants</span>
+  <span class="chip service">#DentalImplantsCoimbatore</span>
+  <span class="chip service">#DentalImplantSurgery</span>
+  <span class="chip service">#AllOnFour</span>
+  <span class="chip service">#ImplantDentistry</span>
+  <span class="chip service">#ClearAligners</span>
+  <span class="chip service">#Invisalign</span>
+  <span class="chip service">#InvisalignCoimbatore</span>
+  <span class="chip service">#BracesCoimbatore</span>
+  <span class="chip service">#Orthodontics</span>
+  <span class="chip service">#DentalBraces</span>
+  <span class="chip service">#TeethStraightening</span>
+  <span class="chip service">#SmileMakeover</span>
+  <span class="chip service">#SmileMakeoverCoimbatore</span>
+  <span class="chip service">#SmileDesign</span>
+  <span class="chip service">#CosmeticDentistry</span>
+  <span class="chip service">#CosmeticDentistCoimbatore</span>
+  <span class="chip service">#Veneers</span>
+  <span class="chip service">#DentalVeneers</span>
+  <span class="chip service">#PorcelainVeneers</span>
+  <span class="chip service">#RootCanal</span>
+  <span class="chip service">#RootCanalTreatment</span>
+  <span class="chip service">#PainlessRootCanal</span>
+  <span class="chip service">#RCT</span>
+  <span class="chip service">#Endodontics</span>
+  <span class="chip service">#TeethWhitening</span>
+  <span class="chip service">#TeethWhiteningCoimbatore</span>
+  <span class="chip service">#ZoomWhitening</span>
+  <span class="chip service">#LaserWhitening</span>
+  <span class="chip service">#WhiteTeeth</span>
+  <span class="chip service">#PediatricDentistry</span>
+  <span class="chip service">#KidsDentist</span>
+  <span class="chip service">#KidsDentistCoimbatore</span>
+  <span class="chip service">#ChildDentalCare</span>
+  <span class="chip service">#DentalCrowns</span>
+  <span class="chip service">#CrownsAndBridges</span>
+  <span class="chip service">#DentalBridge</span>
+  <span class="chip service">#Dentures</span>
+  <span class="chip service">#FullMouthRehab</span>
+  <span class="chip service">#GumTreatment</span>
+  <span class="chip service">#Periodontics</span>
+  <span class="chip service">#ToothExtraction</span>
+  <span class="chip service">#WisdomTooth</span>
+  <span class="chip service">#DentalXRay</span>
+  <span class="chip service">#OralSurgery</span>
+  <span class="chip service">#FlapSurgery</span>
+  <span class="chip service">#CompositeBonding</span>
+  <span class="chip service">#ToothFillings</span>
+</div>
+
+<!-- TRENDING / HIGH VOLUME -->
+<div class="section-head"><div class="dot" style="background:#2e7d32"></div><h3>🔥 Trending & High-Volume</h3><span class="count">40 tags</span></div>
+<div class="chips">
+  <span class="chip trending">#Dentist</span>
+  <span class="chip trending">#Dental</span>
+  <span class="chip trending">#Dentistry</span>
+  <span class="chip trending">#DentalCare</span>
+  <span class="chip trending">#DentalClinic</span>
+  <span class="chip trending">#DentalHealth</span>
+  <span class="chip trending">#OralHealth</span>
+  <span class="chip trending">#OralHygiene</span>
+  <span class="chip trending">#OralCare</span>
+  <span class="chip trending">#Smile</span>
+  <span class="chip trending">#Teeth</span>
+  <span class="chip trending">#HealthySmile</span>
+  <span class="chip trending">#HealthyTeeth</span>
+  <span class="chip trending">#SmileDesign</span>
+  <span class="chip trending">#DentistLife</span>
+  <span class="chip trending">#DentistryWorld</span>
+  <span class="chip trending">#DentistryLife</span>
+  <span class="chip trending">#DentalHygiene</span>
+  <span class="chip trending">#BestDentist</span>
+  <span class="chip trending">#FamilyDentist</span>
+  <span class="chip trending">#DentalCheckup</span>
+  <span class="chip trending">#DentalTips</span>
+  <span class="chip trending">#DentalFacts</span>
+  <span class="chip trending">#BeforeAndAfter</span>
+  <span class="chip trending">#SmileTransformation</span>
+  <span class="chip trending">#DentalPhotography</span>
+  <span class="chip trending">#DentistsOfInstagram</span>
+  <span class="chip trending">#DentalOffice</span>
+  <span class="chip trending">#DentalPractice</span>
+  <span class="chip trending">#DentalWork</span>
+  <span class="chip trending">#ToothFairy</span>
+  <span class="chip trending">#BrushYourTeeth</span>
+  <span class="chip trending">#FlossDaily</span>
+  <span class="chip trending">#FreshBreath</span>
+  <span class="chip trending">#ConfidentSmile</span>
+  <span class="chip trending">#PerfectSmile</span>
+  <span class="chip trending">#SmileMore</span>
+  <span class="chip trending">#NaturalSmile</span>
+  <span class="chip trending">#RestoreYourSmile</span>
+  <span class="chip trending">#AffordableDentalCare</span>
+</div>
+
+<!-- AWARENESS / EDUCATIONAL -->
+<div class="section-head"><div class="dot" style="background:var(--g500)"></div><h3>📚 Educational & Awareness</h3><span class="count">20 tags</span></div>
+<div class="chips">
+  <span class="chip">#DentalHealthTips</span>
+  <span class="chip">#DentalAwareness</span>
+  <span class="chip">#OralHealthMatters</span>
+  <span class="chip">#DentalEducation</span>
+  <span class="chip">#DentalMythBusters</span>
+  <span class="chip">#DentalFAQ</span>
+  <span class="chip">#DentalHygieneTips</span>
+  <span class="chip">#ToothDecayPrevention</span>
+  <span class="chip">#GumHealth</span>
+  <span class="chip">#GumDisease</span>
+  <span class="chip">#CavityPrevention</span>
+  <span class="chip">#DentalAnxiety</span>
+  <span class="chip">#PainlessDentistry</span>
+  <span class="chip">#DentalMythsDebunked</span>
+  <span class="chip">#OralCancerAwareness</span>
+  <span class="chip">#WorldOralHealthDay</span>
+  <span class="chip">#NationalDentistDay</span>
+  <span class="chip">#ChildrensDentalHealth</span>
+  <span class="chip">#DentalHealthMonth</span>
+  <span class="chip">#PreventiveDentistry</span>
+</div>
+
+<!-- PROMOTIONAL -->
+<div class="section-head"><div class="dot" style="background:var(--ig)"></div><h3>🎉 Promotional & Engagement</h3><span class="count">16 tags</span></div>
+<div class="chips">
+  <span class="chip">#DentalOffer</span>
+  <span class="chip">#DentalDiscount</span>
+  <span class="chip">#FreeDentalCheckup</span>
+  <span class="chip">#DentalCamp</span>
+  <span class="chip">#GrandOpening</span>
+  <span class="chip">#NewClinicOpening</span>
+  <span class="chip">#BookNow</span>
+  <span class="chip">#BookYourAppointment</span>
+  <span class="chip">#FreeConsultation</span>
+  <span class="chip">#DentalDeal</span>
+  <span class="chip">#LimitedOffer</span>
+  <span class="chip">#FamilyDentalPlan</span>
+  <span class="chip">#DentalEMI</span>
+  <span class="chip">#AffordableDentist</span>
+  <span class="chip">#DentalInsurance</span>
+  <span class="chip">#CashlessDental</span>
+</div>
+
+<!-- INDIA/TAMIL SPECIFIC -->
+<div class="section-head"><div class="dot" style="background:#ff9800"></div><h3>🇮🇳 India & Tamil Nadu Specific</h3><span class="count">14 tags</span></div>
+<div class="chips">
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#DentistIndia</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#DentalIndia</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#IndianDentist</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#DentalClinicIndia</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#TamilNaduDental</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#DentalTourismIndia</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#DentalTourismCoimbatore</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#MakeInIndia</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#HealthcareIndia</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#IndiaHealthcare</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#Pongal</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#Diwali</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#TamilNaduBusiness</span>
+  <span class="chip" style="background:rgba(255,152,0,0.05);border-color:rgba(255,152,0,0.2);color:#e65100">#CoimbatoreBusiness</span>
+</div>
+```
+
+  </div>
+
+  <!-- ==================== INSTAGRAM ==================== -->
+
+  <div class="platform" id="instagram">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--ig);margin-bottom:4px">📸 Instagram Hashtags</h2>
+    <p style="color:var(--g500);font-size:14px;margin-bottom:16px">Max 30 hashtags per post — Use 15-20 for best reach. Mix 3 branded + 5 local + 5 service + 5-7 trending</p>
+
+```
+<div class="tip-card" style="border-left:4px solid var(--ig)">
+  <h4>Instagram Best Practices</h4>
+  <ul>
+    <li>Use 15-20 hashtags per post (sweet spot for engagement)</li>
+    <li>Place hashtags in first comment OR caption — both work in 2026</li>
+    <li>Rotate hashtag sets to avoid shadowban — use 3-4 different sets</li>
+    <li>Always include 1-2 branded + 2-3 local + rest mix of service & trending</li>
+    <li>For Reels: use 5-8 hashtags (less is more for video)</li>
+    <li>Save hashtag groups in Notes app for quick copy-paste</li>
+  </ul>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 1 — General / Before-After Posts</h4>
+  <div class="tags">#AVMSmiles #AVMSmilesCoimbatore #YourSmileOurCare #CoimbatoreDentist #DentalClinicCoimbatore #BestDentistCoimbatore #SmileMakeover #SmileTransformation #BeforeAndAfter #CosmeticDentistry #DentalCare #Dentist #Smile #OralHealth #HealthySmile #DentistsOfInstagram #DentistryWorld #PerfectSmile #ConfidentSmile #Coimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 2 — Implants & Surgery Posts</h4>
+  <div class="tags">#AVMSmiles #AVMSmilesCoimbatore #DentalImplants #DentalImplantsCoimbatore #ImplantDentistry #AllOnFour #SmileDesign #RestoreYourSmile #DentalSurgery #OralSurgery #DentalPhotography #Dentistry #DentalClinic #BestDentistCoimbatore #Teeth #DentalWork #CoimbatoreDentalClinic #TamilNadu #HealthyTeeth #SmileMakeover</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 3 — Braces / Aligners Posts</h4>
+  <div class="tags">#AVMSmiles #AVMSmilesCoimbatore #ClearAligners #Invisalign #InvisalignCoimbatore #Orthodontics #BracesCoimbatore #DentalBraces #TeethStraightening #SmileMakeover #SmileTransformation #BeforeAndAfter #CoimbatoreDentist #DentistryLife #OralHealth #BestDentistCoimbatore #ConfidentSmile #Teeth #DentalCare #Smile</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 4 — Teeth Whitening Posts</h4>
+  <div class="tags">#AVMSmiles #YourSmileOurCare #TeethWhitening #TeethWhiteningCoimbatore #ZoomWhitening #LaserWhitening #WhiteTeeth #BrightSmile #CosmeticDentistry #SmileMakeover #CoimbatoreDentist #DentalClinicCoimbatore #BestDentistCoimbatore #Smile #HealthySmile #BeforeAndAfter #DentalCare #PerfectSmile #NaturalSmile #Coimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 5 — Kids Dentistry Posts</h4>
+  <div class="tags">#AVMSmiles #AVMSmilesFamily #PediatricDentistry #KidsDentist #KidsDentistCoimbatore #ChildDentalCare #ChildrensDentalHealth #FamilyDentist #DentalCheckup #ToothFairy #HealthyTeeth #BrushYourTeeth #DentalCare #CoimbatoreDentist #OralHealth #SmileMore #CoimbatoreDentalClinic #DentalTips #Coimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 6 — Reels / Short Videos (5-8 tags)</h4>
+  <div class="tags">#AVMSmiles #CoimbatoreDentist #SmileMakeover #BeforeAndAfter #DentalCare #DentistryWorld #Coimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 7 — Location-Specific (Rotate per Branch)</h4>
+  <div class="tags">#AVMSmiles #AVMSmilesCoimbatore #Thudiyalur #ThudiyalurDentist #DentalClinicThudiyalur #Saravanampatti #SaravanampattiDentist #DentalClinicSaravanampatti #RSPuram #RSPuramDentist #Vadavalli #VadavalliDentist #Ganapathy #GanapathyDentist #CoimbatoreDentist #BestDentistCoimbatore #DentalCareCoimbatore #Kovai #TamilNadu</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 8 — Offers & Promotions</h4>
+  <div class="tags">#AVMSmiles #AVMSmilesOffer #DentalOffer #FreeDentalCheckup #DentalDiscount #BookNow #FreeConsultation #AffordableDentalCare #AffordableDentist #DentalDeal #CoimbatoreDentist #BestDentistCoimbatore #GrandOpening #LimitedOffer #DentalEMI #CashlessDental #Coimbatore #SmileMore</div>
+</div>
+```
+
+  </div>
+
+  <!-- ==================== FACEBOOK ==================== -->
+
+  <div class="platform" id="facebook">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--fb);margin-bottom:4px">📘 Facebook Hashtags</h2>
+    <p style="color:var(--g500);font-size:14px;margin-bottom:16px">Use 3-5 hashtags per post — Less is more on Facebook. Focus on searchable + branded tags</p>
+
+```
+<div class="tip-card" style="border-left:4px solid var(--fb)">
+  <h4>Facebook Best Practices</h4>
+  <ul>
+    <li>Use only 3-5 hashtags per post — overuse hurts reach on Facebook</li>
+    <li>Place hashtags at the END of the post, not inline</li>
+    <li>Focus on branded + 1-2 local + 1 trending hashtag</li>
+    <li>Facebook hashtags work best for Events and Group posts</li>
+    <li>Use for Grand Opening events, Dental Camp events, and offer posts</li>
+    <li>Create a Facebook Event with hashtag for each clinic opening</li>
+  </ul>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 1 — General Posts</h4>
+  <div class="tags">#AVMSmiles #CoimbatoreDentist #DentalCare #BestDentistCoimbatore #YourSmileOurCare</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 2 — Service Posts</h4>
+  <div class="tags">#AVMSmilesCoimbatore #DentalImplants #SmileMakeover #AffordableDentalCare #Coimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 3 — Offers / Events</h4>
+  <div class="tags">#AVMSmiles #GrandOpening #FreeDentalCheckup #CoimbatoreDentalClinic #DentalOffer</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 4 — Patient Stories</h4>
+  <div class="tags">#AVMSmilesReview #SmileTransformation #SmileWithAVM #CoimbatoreDentist #BeforeAndAfter</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 5 — Educational</h4>
+  <div class="tags">#DentalHealthTips #OralHealth #AVMSmiles #DentalAwareness #HealthySmile</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 6 — Location Posts (use per branch)</h4>
+  <div class="tags">#AVMSmiles #DentalClinicThudiyalur #Coimbatore #BestDentistCoimbatore #YourSmileOurCare</div>
+</div>
+```
+
+  </div>
+
+  <!-- ==================== TWITTER ==================== -->
+
+  <div class="platform" id="twitter">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--tw);margin-bottom:4px">𝕏 X / Twitter Hashtags</h2>
+    <p style="color:var(--g500);font-size:14px;margin-bottom:16px">Use 1-3 hashtags per tweet — Focus on conversation & trending topics. Quality over quantity.</p>
+
+```
+<div class="tip-card" style="border-left:4px solid var(--tw)">
+  <h4>X / Twitter Best Practices</h4>
+  <ul>
+    <li>Maximum 1-3 hashtags per tweet — more than that kills engagement</li>
+    <li>Use hashtags INLINE with your tweet text for natural reading</li>
+    <li>Jump on trending health/wellness topics with your branded hashtag</li>
+    <li>Create tweet threads about dental topics with consistent hashtag</li>
+    <li>Engage with #DentalTwitter and #MedTwitter communities</li>
+    <li>Use for real-time engagement: events, health days, local news</li>
+  </ul>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 1 — General Tweets</h4>
+  <div class="tags">#AVMSmiles #CoimbatoreDentist</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 2 — Health Tips</h4>
+  <div class="tags">#DentalTips #OralHealth</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 3 — Offers</h4>
+  <div class="tags">#AVMSmiles #DentalOffer #Coimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 4 — Awareness Days</h4>
+  <div class="tags">#WorldOralHealthDay #DentalAwareness #AVMSmiles</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 5 — Community / Engagement</h4>
+  <div class="tags">#DentalTwitter #MedTwitter #HealthcareIndia</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 6 — Festival / Seasonal</h4>
+  <div class="tags">#Pongal #AVMSmiles #Coimbatore</div>
+</div>
+
+<div class="section-head"><div class="dot" style="background:var(--tw)"></div><h3>Sample Tweet Templates</h3></div>
+<div class="tip-card">
+  <ul>
+    <li>"Did you know? 80% of Indians have some form of gum disease. Regular checkups can prevent this! 🦷 #AVMSmiles #OralHealth"</li>
+    <li>"Smile confidently this #Pongal! Book your teeth whitening at #AVMSmiles Coimbatore ✨"</li>
+    <li>"5 locations across Coimbatore — quality dental care near you. #AVMSmiles #CoimbatoreDentist"</li>
+    <li>"Before → After 🔥 Another smile transformation at AVM Smiles #SmileMakeover #Coimbatore"</li>
+  </ul>
+</div>
+```
+
+  </div>
+
+  <!-- ==================== YOUTUBE ==================== -->
+
+  <div class="platform" id="youtube">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--yt);margin-bottom:4px">🎬 YouTube Hashtags & Tags</h2>
+    <p style="color:var(--g500);font-size:14px;margin-bottom:16px">Use 3-5 hashtags above the title + up to 500 characters of tags in the tags field. Hashtags appear clickable above the video title.</p>
+
+```
+<div class="tip-card" style="border-left:4px solid var(--yt)">
+  <h4>YouTube Best Practices</h4>
+  <ul>
+    <li>Place 3-5 hashtags in the video DESCRIPTION — first 3 appear above title</li>
+    <li>Use the Tags field for longer keyword phrases (not visible to viewers)</li>
+    <li>YouTube tags work more like SEO keywords — include long phrases</li>
+    <li>Always include your branded hashtag + service + location</li>
+    <li>For Shorts: use 3-5 hashtags in the description like Reels</li>
+    <li>Title should include keywords naturally: "Dental Implants in Coimbatore | AVM Smiles"</li>
+  </ul>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 1 — Procedure Videos (Description Hashtags)</h4>
+  <div class="tags">#AVMSmiles #DentalImplants #CoimbatoreDentist #SmileMakeover #DentalCare</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 2 — Patient Testimonials</h4>
+  <div class="tags">#AVMSmiles #PatientReview #SmileTransformation #BestDentistCoimbatore #BeforeAndAfter</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 3 — Educational / Explainer</h4>
+  <div class="tags">#DentalTips #OralHealth #AVMSmiles #DentalFacts #HealthyTeeth</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 4 — YouTube Shorts</h4>
+  <div class="tags">#AVMSmiles #DentalTips #Shorts #CoimbatoreDentist #OralHealth</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>YouTube Tags Field — Implants Video (paste in tags)</h4>
+  <div class="tags">dental implants coimbatore, best dental implants, avm smiles, dental implant cost coimbatore, dental implant procedure, all on 4 implants, implant dentistry coimbatore, best dentist coimbatore, affordable dental implants india, dental clinic coimbatore, avm smiles coimbatore, tooth implant, missing teeth solution, dental implant surgery, full mouth dental implants</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>YouTube Tags Field — Braces / Aligners Video</h4>
+  <div class="tags">braces cost coimbatore, clear aligners coimbatore, invisalign coimbatore, avm smiles, teeth straightening, orthodontist coimbatore, best dental clinic coimbatore, braces before and after, clear aligners vs braces, affordable braces india, dental braces treatment, orthodontics coimbatore, avm smiles coimbatore, teeth alignment, smile makeover coimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>YouTube Tags Field — Teeth Whitening Video</h4>
+  <div class="tags">teeth whitening coimbatore, zoom whitening, laser teeth whitening, avm smiles, teeth whitening cost, professional teeth whitening, best teeth whitening, white teeth, bright smile, dental clinic coimbatore, cosmetic dentistry coimbatore, avm smiles coimbatore, teeth whitening before after, smile makeover</div>
+</div>
+```
+
+  </div>
+
+  <!-- ==================== GOOGLE ==================== -->
+
+  <div class="platform" id="google">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--ggl);margin-bottom:4px">🔍 Google Business Profile</h2>
+    <p style="color:var(--g500);font-size:14px;margin-bottom:16px">Google Business Posts support hashtags but they work differently — focus on keywords in post text. Use 2-3 hashtags max in posts.</p>
+
+```
+<div class="tip-card" style="border-left:4px solid var(--ggl)">
+  <h4>Google Business Best Practices</h4>
+  <ul>
+    <li>Google Business Posts support hashtags but they aren't clickable</li>
+    <li>Use hashtags as keyword signals — they help with local SEO</li>
+    <li>Keep to 2-3 hashtags max in Google Posts</li>
+    <li>Focus on location + service keywords in the post body itself</li>
+    <li>Post weekly on EACH of the 5 Google Business Profiles</li>
+    <li>Include the area name in every post (Thudiyalur, Saravanampatti, etc.)</li>
+  </ul>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Thudiyalur Branch Posts</h4>
+  <div class="tags">#AVMSmiles #ThudiyalurDentist #CoimbatoreDentalClinic</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Saravanampatti Branch Posts</h4>
+  <div class="tags">#AVMSmiles #SaravanampattiDentist #DentalClinicCoimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>RS Puram Branch Posts</h4>
+  <div class="tags">#AVMSmiles #RSPuramDentist #BestDentistCoimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Vadavalli Branch Posts</h4>
+  <div class="tags">#AVMSmiles #VadavalliDentist #DentalCareCoimbatore</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Ganapathy Branch Posts</h4>
+  <div class="tags">#AVMSmiles #GanapathyDentist #CoimbatoreDentist</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Offers / Promotions Posts</h4>
+  <div class="tags">#AVMSmiles #DentalOffer #AffordableDentalCare</div>
+</div>
+
+<div class="section-head"><div class="dot" style="background:var(--ggl)"></div><h3>Google Business Keyword Strategy</h3></div>
+<div class="tip-card">
+  <h4>More important than hashtags — use these keywords IN your post text:</h4>
+  <ul>
+    <li>"Best dental clinic in [Thudiyalur/Saravanampatti/RS Puram/Vadavalli/Ganapathy]"</li>
+    <li>"Affordable dental implants in Coimbatore"</li>
+    <li>"Painless root canal treatment near [area]"</li>
+    <li>"Teeth whitening offer at AVM Smiles [area]"</li>
+    <li>"Clear aligners and braces in Coimbatore"</li>
+    <li>"Free dental checkup camp at AVM Smiles"</li>
+    <li>"Kids dentist in [area] Coimbatore"</li>
+    <li>"Walk-in dental clinic near [area]"</li>
+  </ul>
+</div>
+```
+
+  </div>
+
+  <!-- ==================== LINKEDIN ==================== -->
+
+  <div class="platform" id="linkedin">
+    <h2 style="font-family:'DM Serif Display',serif;color:var(--li);margin-bottom:4px">💼 LinkedIn Hashtags</h2>
+    <p style="color:var(--g500);font-size:14px;margin-bottom:16px">Use 3-5 hashtags per post — Professional tone. Use for franchise lead gen, industry authority, and B2B partnerships.</p>
+
+```
+<div class="tip-card" style="border-left:4px solid var(--li)">
+  <h4>LinkedIn Best Practices</h4>
+  <ul>
+    <li>Use 3-5 hashtags per post — professional and targeted</li>
+    <li>LinkedIn is KEY for franchise lead generation and B2B partnerships</li>
+    <li>Mix industry hashtags + business hashtags + location</li>
+    <li>Post about: franchise model, clinic milestones, dental industry insights, team achievements</li>
+    <li>Engage with #Healthcare #Franchise #Startup communities</li>
+    <li>Use LinkedIn Articles for long-form dental industry content</li>
+  </ul>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 1 — Franchise & Business Posts</h4>
+  <div class="tags">#AVMSmiles #DentalFranchise #FranchiseOpportunity #HealthcareBusiness #Entrepreneurship</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 2 — Industry Leadership</h4>
+  <div class="tags">#Dentistry #HealthcareInnovation #DentalIndustry #OralHealth #Healthcare</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 3 — Startup / Growth</h4>
+  <div class="tags">#StartupIndia #HealthTech #BusinessGrowth #Franchise #MakeInIndia</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 4 — Clinic Milestones</h4>
+  <div class="tags">#AVMSmiles #GrandOpening #Coimbatore #DentalClinic #TeamWork</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 5 — Hiring / Recruitment</h4>
+  <div class="tags">#Hiring #DentistJobs #DentalCareers #Coimbatore #AVMSmiles</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 6 — Investor / FOFO Model</h4>
+  <div class="tags">#FranchiseIndia #FOFO #DentalFranchise #InvestmentOpportunity #HealthcareFranchise</div>
+</div>
+
+<div class="copy-box">
+  <button class="copy-btn" onclick="copySet(this)">📋 Copy All</button>
+  <h4>Set 7 — Corporate Partnerships</h4>
+  <div class="tags">#CorporateWellness #EmployeeHealth #DentalInsurance #Healthcare #Coimbatore</div>
+</div>
+
+<div class="section-head"><div class="dot" style="background:var(--li)"></div><h3>LinkedIn-Only Extended Tags</h3></div>
+<div class="chips">
+  <span class="chip">#DentalFranchise</span>
+  <span class="chip">#FranchiseOpportunity</span>
+  <span class="chip">#HealthcareBusiness</span>
+  <span class="chip">#HealthcareEntrepreneur</span>
+  <span class="chip">#DentalStartup</span>
+  <span class="chip">#Entrepreneurship</span>
+  <span class="chip">#StartupIndia</span>
+  <span class="chip">#MakeInIndia</span>
+  <span class="chip">#HealthcareInnovation</span>
+  <span class="chip">#HealthTech</span>
+  <span class="chip">#DentalIndustry</span>
+  <span class="chip">#BusinessGrowth</span>
+  <span class="chip">#Leadership</span>
+  <span class="chip">#FranchiseIndia</span>
+  <span class="chip">#FOFO</span>
+  <span class="chip">#InvestmentOpportunity</span>
+  <span class="chip">#HealthcareFranchise</span>
+  <span class="chip">#CorporateWellness</span>
+  <span class="chip">#EmployeeHealth</span>
+  <span class="chip">#DentalCareers</span>
+  <span class="chip">#Hiring</span>
+  <span class="chip">#DentistJobs</span>
+  <span class="chip">#TeamBuilding</span>
+  <span class="chip">#PatientCare</span>
+  <span class="chip">#QualityHealthcare</span>
+</div>
+```
+
+  </div>
+
+</div>
+
+<script>
+// Tab switching
+document.querySelectorAll('.tab').forEach(tab => {
+  tab.addEventListener('click', () => {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.platform').forEach(p => p.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.p).classList.add('active');
+  });
+});
+
+// Copy individual chip
+document.querySelectorAll('.chip').forEach(chip => {
+  chip.addEventListener('click', () => {
+    navigator.clipboard.writeText(chip.textContent).then(() => {
+      chip.classList.add('copied');
+      const orig = chip.textContent;
+      chip.textContent = '✓ Copied!';
+      setTimeout(() => { chip.textContent = orig; chip.classList.remove('copied'); }, 1200);
+    });
+  });
+});
+
+// Copy full set
+function copySet(btn) {
+  const tags = btn.parentElement.querySelector('.tags').textContent;
+  navigator.clipboard.writeText(tags).then(() => {
+    btn.classList.add('done');
+    btn.textContent = '✅ Copied!';
+    setTimeout(() => { btn.textContent = '📋 Copy All'; btn.classList.remove('done'); }, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
