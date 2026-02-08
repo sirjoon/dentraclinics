@@ -1,0 +1,1373 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AVM Smiles Coimbatore — Website & Marketing Blueprint</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --navy: #1a237e;
+  --navy-light: #283593;
+  --red: #d32f2f;
+  --red-light: #ef5350;
+  --gold: #c9a84c;
+  --gold-light: #e8d48b;
+  --cream: #fdf8ef;
+  --white: #ffffff;
+  --gray-50: #f8f9fa;
+  --gray-100: #f1f3f5;
+  --gray-200: #e9ecef;
+  --gray-500: #868e96;
+  --gray-700: #495057;
+  --gray-900: #212529;
+  --shadow-sm: 0 1px 3px rgba(0,0,0,0.08);
+  --shadow-md: 0 4px 14px rgba(0,0,0,0.1);
+  --shadow-lg: 0 12px 40px rgba(0,0,0,0.12);
+  --radius: 12px;
+}
+
+- { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+font-family: ‘DM Sans’, sans-serif;
+background: var(–gray-50);
+color: var(–gray-900);
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+}
+
+/* HERO */
+.hero {
+background: linear-gradient(135deg, var(–navy) 0%, var(–navy-light) 40%, #1565c0 100%);
+color: white;
+padding: 60px 24px 80px;
+text-align: center;
+position: relative;
+overflow: hidden;
+}
+.hero::before {
+content: ‘’;
+position: absolute;
+top: -50%;
+left: -50%;
+width: 200%;
+height: 200%;
+background: radial-gradient(circle at 30% 70%, rgba(201,168,76,0.1) 0%, transparent 50%),
+radial-gradient(circle at 70% 30%, rgba(211,47,47,0.08) 0%, transparent 50%);
+animation: heroShift 15s ease-in-out infinite alternate;
+}
+@keyframes heroShift {
+from { transform: translate(0, 0); }
+to { transform: translate(-5%, 3%); }
+}
+.hero-content { position: relative; z-index: 1; max-width: 800px; margin: 0 auto; }
+.hero-badge {
+display: inline-block;
+background: rgba(201,168,76,0.2);
+border: 1px solid var(–gold);
+color: var(–gold-light);
+font-size: 12px;
+font-weight: 600;
+letter-spacing: 2px;
+text-transform: uppercase;
+padding: 6px 20px;
+border-radius: 30px;
+margin-bottom: 24px;
+}
+.hero h1 {
+font-family: ‘DM Serif Display’, serif;
+font-size: clamp(32px, 5vw, 56px);
+line-height: 1.15;
+margin-bottom: 16px;
+}
+.hero h1 span { color: var(–gold-light); }
+.hero p {
+font-size: 18px;
+color: rgba(255,255,255,0.75);
+max-width: 600px;
+margin: 0 auto;
+}
+
+/* NAV TABS */
+.nav-container {
+position: sticky;
+top: 0;
+z-index: 100;
+background: var(–white);
+border-bottom: 1px solid var(–gray-200);
+box-shadow: var(–shadow-sm);
+}
+.nav-tabs {
+display: flex;
+max-width: 1100px;
+margin: 0 auto;
+overflow-x: auto;
+scrollbar-width: none;
+}
+.nav-tabs::-webkit-scrollbar { display: none; }
+.nav-tab {
+flex-shrink: 0;
+padding: 16px 24px;
+font-size: 14px;
+font-weight: 600;
+color: var(–gray-500);
+cursor: pointer;
+border-bottom: 3px solid transparent;
+transition: all 0.25s;
+white-space: nowrap;
+}
+.nav-tab:hover { color: var(–navy); }
+.nav-tab.active {
+color: var(–navy);
+border-bottom-color: var(–red);
+}
+
+/* MAIN */
+.main { max-width: 1100px; margin: 0 auto; padding: 40px 24px 80px; }
+
+/* SECTIONS */
+.section { display: none; animation: fadeUp 0.4s ease; }
+.section.active { display: block; }
+@keyframes fadeUp {
+from { opacity: 0; transform: translateY(16px); }
+to { opacity: 1; transform: translateY(0); }
+}
+
+.section-header {
+margin-bottom: 36px;
+}
+.section-header h2 {
+font-family: ‘DM Serif Display’, serif;
+font-size: 32px;
+color: var(–navy);
+margin-bottom: 8px;
+}
+.section-header p {
+color: var(–gray-500);
+font-size: 16px;
+}
+
+/* CARDS */
+.card-grid {
+display: grid;
+gap: 20px;
+}
+.card-grid.cols-2 { grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); }
+.card-grid.cols-3 { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+
+.card {
+background: var(–white);
+border-radius: var(–radius);
+padding: 28px;
+box-shadow: var(–shadow-sm);
+border: 1px solid var(–gray-200);
+transition: all 0.3s;
+}
+.card:hover {
+box-shadow: var(–shadow-md);
+transform: translateY(-2px);
+}
+.card-icon {
+width: 48px;
+height: 48px;
+border-radius: 12px;
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 22px;
+margin-bottom: 16px;
+}
+.card-icon.navy { background: rgba(26,35,126,0.08); }
+.card-icon.red { background: rgba(211,47,47,0.08); }
+.card-icon.gold { background: rgba(201,168,76,0.12); }
+.card-icon.green { background: rgba(46,125,50,0.08); }
+.card-icon.purple { background: rgba(106,27,154,0.08); }
+
+.card h3 {
+font-size: 18px;
+font-weight: 700;
+margin-bottom: 8px;
+color: var(–gray-900);
+}
+.card p, .card li {
+font-size: 14px;
+color: var(–gray-700);
+line-height: 1.7;
+}
+.card ul {
+list-style: none;
+margin-top: 10px;
+}
+.card ul li {
+padding: 4px 0;
+padding-left: 20px;
+position: relative;
+}
+.card ul li::before {
+content: ‘→’;
+position: absolute;
+left: 0;
+color: var(–gold);
+font-weight: 700;
+}
+
+/* TAG */
+.tag {
+display: inline-block;
+font-size: 11px;
+font-weight: 600;
+letter-spacing: 0.5px;
+padding: 4px 10px;
+border-radius: 6px;
+margin-bottom: 12px;
+text-transform: uppercase;
+}
+.tag.priority { background: rgba(211,47,47,0.1); color: var(–red); }
+.tag.feature { background: rgba(26,35,126,0.08); color: var(–navy); }
+.tag.growth { background: rgba(46,125,50,0.08); color: #2e7d32; }
+.tag.phase { background: rgba(201,168,76,0.12); color: #8d7620; }
+
+/* TIMELINE */
+.timeline { position: relative; padding-left: 32px; }
+.timeline::before {
+content: ‘’;
+position: absolute;
+left: 11px;
+top: 0;
+bottom: 0;
+width: 2px;
+background: linear-gradient(to bottom, var(–navy), var(–gold), var(–red));
+border-radius: 2px;
+}
+.timeline-item {
+position: relative;
+margin-bottom: 28px;
+background: var(–white);
+padding: 24px;
+border-radius: var(–radius);
+border: 1px solid var(–gray-200);
+box-shadow: var(–shadow-sm);
+}
+.timeline-item::before {
+content: ‘’;
+position: absolute;
+left: -27px;
+top: 28px;
+width: 12px;
+height: 12px;
+border-radius: 50%;
+background: var(–navy);
+border: 3px solid var(–white);
+box-shadow: 0 0 0 2px var(–navy);
+}
+.timeline-item h4 {
+font-size: 16px;
+font-weight: 700;
+margin-bottom: 6px;
+color: var(–navy);
+}
+.timeline-item p {
+font-size: 14px;
+color: var(–gray-700);
+}
+
+/* TABLE */
+.plan-table {
+width: 100%;
+border-collapse: separate;
+border-spacing: 0;
+border-radius: var(–radius);
+overflow: hidden;
+box-shadow: var(–shadow-sm);
+margin: 20px 0;
+font-size: 14px;
+}
+.plan-table thead th {
+background: var(–navy);
+color: white;
+padding: 14px 16px;
+text-align: left;
+font-weight: 600;
+font-size: 13px;
+letter-spacing: 0.3px;
+}
+.plan-table tbody td {
+padding: 12px 16px;
+border-bottom: 1px solid var(–gray-200);
+color: var(–gray-700);
+}
+.plan-table tbody tr:nth-child(even) { background: var(–gray-50); }
+.plan-table tbody tr:hover { background: rgba(26,35,126,0.03); }
+
+/* METRICS */
+.metrics-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 16px;
+margin: 24px 0;
+}
+.metric-card {
+background: var(–white);
+border: 1px solid var(–gray-200);
+border-radius: var(–radius);
+padding: 24px;
+text-align: center;
+}
+.metric-value {
+font-family: ‘DM Serif Display’, serif;
+font-size: 36px;
+color: var(–navy);
+line-height: 1;
+}
+.metric-label {
+font-size: 13px;
+color: var(–gray-500);
+margin-top: 6px;
+font-weight: 500;
+}
+
+/* FLOW DIAGRAM */
+.flow-row {
+display: flex;
+align-items: center;
+gap: 12px;
+flex-wrap: wrap;
+margin: 24px 0;
+}
+.flow-step {
+background: var(–white);
+border: 1px solid var(–gray-200);
+border-radius: var(–radius);
+padding: 16px 20px;
+font-size: 14px;
+font-weight: 600;
+color: var(–navy);
+box-shadow: var(–shadow-sm);
+flex-shrink: 0;
+}
+.flow-arrow { color: var(–gold); font-size: 20px; font-weight: 700; }
+
+/* SOCIAL PLATFORMS */
+.social-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+gap: 16px;
+margin: 24px 0;
+}
+.social-card {
+background: var(–white);
+border-radius: var(–radius);
+padding: 24px;
+border-left: 4px solid;
+box-shadow: var(–shadow-sm);
+}
+.social-card.instagram { border-color: #e1306c; }
+.social-card.facebook { border-color: #1877f2; }
+.social-card.youtube { border-color: #ff0000; }
+.social-card.google { border-color: #4285f4; }
+.social-card.whatsapp { border-color: #25d366; }
+.social-card h4 { font-size: 16px; margin-bottom: 8px; }
+.social-card p { font-size: 13px; color: var(–gray-700); }
+
+/* BUDGET BAR */
+.budget-item {
+display: flex;
+align-items: center;
+gap: 16px;
+margin-bottom: 14px;
+}
+.budget-label {
+font-size: 14px;
+font-weight: 500;
+min-width: 180px;
+color: var(–gray-700);
+}
+.budget-bar-bg {
+flex: 1;
+height: 28px;
+background: var(–gray-100);
+border-radius: 8px;
+overflow: hidden;
+position: relative;
+}
+.budget-bar-fill {
+height: 100%;
+border-radius: 8px;
+display: flex;
+align-items: center;
+justify-content: flex-end;
+padding-right: 10px;
+font-size: 12px;
+font-weight: 700;
+color: white;
+transition: width 1s ease;
+}
+.budget-amount {
+font-size: 14px;
+font-weight: 700;
+min-width: 80px;
+text-align: right;
+color: var(–gray-900);
+}
+
+/* CONTENT CALENDAR */
+.calendar-grid {
+display: grid;
+grid-template-columns: repeat(7, 1fr);
+gap: 4px;
+margin: 20px 0;
+}
+.cal-day-header {
+font-size: 11px;
+font-weight: 700;
+color: var(–gray-500);
+text-align: center;
+padding: 8px 0;
+text-transform: uppercase;
+letter-spacing: 1px;
+}
+.cal-day {
+background: var(–white);
+border: 1px solid var(–gray-200);
+border-radius: 8px;
+padding: 8px;
+min-height: 70px;
+font-size: 11px;
+}
+.cal-day .date {
+font-weight: 700;
+color: var(–gray-500);
+margin-bottom: 4px;
+}
+.cal-day .event {
+font-size: 10px;
+padding: 2px 6px;
+border-radius: 4px;
+margin-top: 3px;
+font-weight: 600;
+}
+.cal-day .event.ig { background: #fce4ec; color: #c62828; }
+.cal-day .event.fb { background: #e3f2fd; color: #1565c0; }
+.cal-day .event.yt { background: #fff3e0; color: #e65100; }
+.cal-day .event.blog { background: #e8f5e9; color: #2e7d32; }
+.cal-day .event.google { background: #f3e5f5; color: #6a1b9a; }
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+.hero { padding: 40px 20px 60px; }
+.card-grid.cols-2, .card-grid.cols-3 { grid-template-columns: 1fr; }
+.calendar-grid { grid-template-columns: repeat(3, 1fr); }
+.cal-day-header:nth-child(n+4) { display: none; }
+.metrics-grid { grid-template-columns: repeat(2, 1fr); }
+.nav-tab { padding: 14px 16px; font-size: 13px; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- HERO -->
+
+<div class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Strategic Blueprint 2026</div>
+    <h1>AVM Smiles <span>Coimbatore</span></h1>
+    <h1 style="font-size: clamp(20px, 3vw, 32px); margin-top: -8px;">Website & Marketing Plan</h1>
+    <p style="margin-top: 16px;">Complete digital strategy covering website architecture, social media integration, content marketing, and growth roadmap across all 5 Coimbatore locations.</p>
+  </div>
+</div>
+
+<!-- NAV -->
+
+<div class="nav-container">
+  <div class="nav-tabs" id="navTabs">
+    <div class="nav-tab active" data-tab="sitemap">🗂 Site Architecture</div>
+    <div class="nav-tab" data-tab="pages">📄 Page Blueprints</div>
+    <div class="nav-tab" data-tab="social">📱 Social Media</div>
+    <div class="nav-tab" data-tab="seo">🔍 SEO Strategy</div>
+    <div class="nav-tab" data-tab="marketing">📣 Marketing Plan</div>
+    <div class="nav-tab" data-tab="budget">💰 Budget & Timeline</div>
+    <div class="nav-tab" data-tab="kpis">📊 KPIs & Metrics</div>
+  </div>
+</div>
+
+<!-- MAIN CONTENT -->
+
+<div class="main">
+
+  <!-- ============================================ -->
+
+  <!-- TAB 1: SITE ARCHITECTURE -->
+
+  <!-- ============================================ -->
+
+  <div class="section active" id="sitemap">
+    <div class="section-header">
+      <h2>Website Architecture</h2>
+      <p>Domain: avmsmilescoimbatore.com — Sitemap and technical stack</p>
+    </div>
+
+```
+<div class="metrics-grid">
+  <div class="metric-card">
+    <div class="metric-value">12+</div>
+    <div class="metric-label">Core Pages</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-value">5</div>
+    <div class="metric-label">Location Pages</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-value">8</div>
+    <div class="metric-label">Service Pages</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-value">∞</div>
+    <div class="metric-label">Blog Articles</div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom: 24px;">
+  <span class="tag feature">Navigation Structure</span>
+  <h3>Primary Sitemap</h3>
+  <div style="font-family: monospace; font-size: 13px; line-height: 2; color: var(--gray-700); margin-top: 12px; padding: 20px; background: var(--gray-50); border-radius: 8px; overflow-x: auto;">
+    <pre style="margin:0;">
+```
+
+avmsmilescoimbatore.com/
+├── / ……………………… Homepage (Hero + Services + Locations + CTA)
+├── /about ………………… About AVM Smiles + Team + Mission
+├── /services/ …………….. All Services Overview
+│   ├── /dental-implants
+│   ├── /clear-aligners
+│   ├── /smile-makeover
+│   ├── /root-canal
+│   ├── /braces-orthodontics
+│   ├── /teeth-whitening
+│   ├── /pediatric-dentistry
+│   └── /crowns-bridges
+├── /locations/ ……………. All 5 Locations Hub
+│   ├── /thudiyalur
+│   ├── /saravanampatti
+│   ├── /rs-puram
+│   ├── /vadavalli
+│   └── /ganapathy
+├── /franchise …………….. FOFO Franchise Equity Model
+├── /book-appointment ………. Online Booking + WhatsApp
+├── /offers ……………….. Current Promotions & Packages
+├── /gallery ………………. Before/After + Clinic Photos
+├── /blog …………………. Dental Health Articles (SEO)
+├── /reviews ………………. Google Reviews + Testimonials
+├── /contact ………………. All Locations Contact + Map
+└── /privacy ………………. Privacy Policy & Terms
+</pre>
+</div>
+</div>
+
+```
+<div class="card-grid cols-2">
+  <div class="card">
+    <div class="card-icon navy">⚙️</div>
+    <h3>Tech Stack Recommendation</h3>
+    <ul>
+      <li><strong>Framework:</strong> Next.js 14 (SSR for SEO)</li>
+      <li><strong>CMS:</strong> Sanity.io or WordPress headless</li>
+      <li><strong>Hosting:</strong> Vercel or AWS Amplify</li>
+      <li><strong>Booking:</strong> Calendly embed or custom form → WhatsApp API</li>
+      <li><strong>Analytics:</strong> GA4 + Meta Pixel + GTM</li>
+      <li><strong>Forms:</strong> Typeform or custom with Zod validation</li>
+      <li><strong>CDN:</strong> Cloudflare for speed across India</li>
+      <li><strong>SSL:</strong> Let's Encrypt or Cloudflare cert</li>
+    </ul>
+  </div>
+  <div class="card">
+    <div class="card-icon gold">🔗</div>
+    <h3>Social Media Integration Points</h3>
+    <ul>
+      <li><strong>Instagram Feed:</strong> Embedded on homepage (latest 6 posts)</li>
+      <li><strong>WhatsApp CTA:</strong> Floating button on every page</li>
+      <li><strong>Google Reviews:</strong> Auto-pulled widget on /reviews</li>
+      <li><strong>YouTube Embeds:</strong> Treatment videos on service pages</li>
+      <li><strong>Facebook Messenger:</strong> Chat widget for inquiries</li>
+      <li><strong>Share Buttons:</strong> Blog posts → IG/FB/WA/X share</li>
+      <li><strong>Google Maps:</strong> Embedded on each location page</li>
+      <li><strong>Schema.org:</strong> LocalBusiness + DentalClinic markup</li>
+    </ul>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ============================================ -->
+
+  <!-- TAB 2: PAGE BLUEPRINTS -->
+
+  <!-- ============================================ -->
+
+  <div class="section" id="pages">
+    <div class="section-header">
+      <h2>Page-by-Page Blueprint</h2>
+      <p>Wireframe descriptions, content blocks, and conversion elements per page</p>
+    </div>
+
+```
+<div class="card-grid cols-2">
+  <div class="card">
+    <span class="tag priority">High Priority</span>
+    <h3>🏠 Homepage</h3>
+    <p>First impression — must convert visitors within 8 seconds.</p>
+    <ul>
+      <li><strong>Hero:</strong> Full-width video/image of smiling patients + "Your Smile, Our Care" tagline + Book Now CTA</li>
+      <li><strong>Trust Bar:</strong> "5 Locations • 8+ Specialties • Lowest Prices in Coimbatore"</li>
+      <li><strong>Services Grid:</strong> 8 services with icons, 2-line description, link</li>
+      <li><strong>Location Selector:</strong> Interactive map of Coimbatore with 5 pins</li>
+      <li><strong>Before/After Carousel:</strong> Real patient transformations</li>
+      <li><strong>Google Reviews Widget:</strong> Top 5 reviews auto-pulled</li>
+      <li><strong>Instagram Feed:</strong> Latest 6 posts embedded</li>
+      <li><strong>Floating CTA:</strong> WhatsApp button + "Book Appointment"</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag priority">High Priority</span>
+    <h3>🦷 Service Pages (×8)</h3>
+    <p>Each service gets a dedicated landing page for SEO.</p>
+    <ul>
+      <li><strong>Hero:</strong> Service name + benefit statement + CTA</li>
+      <li><strong>What Is It:</strong> Plain-language explanation</li>
+      <li><strong>Procedure Steps:</strong> Visual 3-4 step process</li>
+      <li><strong>Pricing Table:</strong> Transparent pricing (key differentiator!)</li>
+      <li><strong>Before/After Gallery:</strong> 3-4 case studies</li>
+      <li><strong>YouTube Video:</strong> Embedded procedure explainer</li>
+      <li><strong>FAQ Accordion:</strong> 5-8 common questions (SEO rich snippets)</li>
+      <li><strong>CTA:</strong> Book appointment for this specific service</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag feature">Location SEO</span>
+    <h3>📍 Location Pages (×5)</h3>
+    <p>Individual pages for each clinic — critical for local SEO.</p>
+    <ul>
+      <li><strong>Clinic Name:</strong> "AVM Smiles [Area] — Dental Clinic"</li>
+      <li><strong>Google Map Embed:</strong> With walking/driving directions</li>
+      <li><strong>Opening Hours:</strong> Table with daily timings</li>
+      <li><strong>Photos:</strong> Interior + exterior gallery</li>
+      <li><strong>Available Doctors:</strong> Photos + specializations</li>
+      <li><strong>Area-Specific Content:</strong> "Best dental clinic in Thudiyalur"</li>
+      <li><strong>Reviews:</strong> Location-specific Google reviews</li>
+      <li><strong>Nearby Landmarks:</strong> "Near [landmark] bus stop"</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag feature">Trust Building</span>
+    <h3>ℹ️ About Page</h3>
+    <p>Build credibility and emotional connection.</p>
+    <ul>
+      <li><strong>Brand Story:</strong> AVM Smiles founding vision + mission</li>
+      <li><strong>Team Showcase:</strong> Photos + bios of dentists</li>
+      <li><strong>Certifications:</strong> Qualifications, ISO, accreditations</li>
+      <li><strong>Clinic Tour Video:</strong> YouTube embed</li>
+      <li><strong>Milestones Timeline:</strong> Growth story visual</li>
+      <li><strong>Values:</strong> Affordable care, hygiene, patient comfort</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag growth">Lead Generation</span>
+    <h3>📅 Book Appointment</h3>
+    <p>Conversion page — make booking frictionless.</p>
+    <ul>
+      <li><strong>Form Fields:</strong> Name, Phone, Location (dropdown), Service (dropdown), Preferred Date</li>
+      <li><strong>WhatsApp Direct:</strong> "Click to book via WhatsApp" with pre-filled message</li>
+      <li><strong>Call Button:</strong> Click-to-call on mobile</li>
+      <li><strong>Insurance Note:</strong> "We accept all major insurance"</li>
+      <li><strong>Auto-Response:</strong> WhatsApp/SMS confirmation</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag growth">Business Growth</span>
+    <h3>🤝 Franchise Page</h3>
+    <p>Attract franchise partners with the FOFO equity model.</p>
+    <ul>
+      <li><strong>Headline:</strong> "Own a Dental Clinic — Franchise Equity Model"</li>
+      <li><strong>FOFO Explainer:</strong> Visual diagram of the model</li>
+      <li><strong>Investment Details:</strong> ₹10L License + ₹25-50L setup</li>
+      <li><strong>What You Get:</strong> Training, marketing, operations support</li>
+      <li><strong>Equity Ownership:</strong> Share breakdown chart</li>
+      <li><strong>Application Form:</strong> Lead capture for franchise inquiries</li>
+      <li><strong>Download Brochure:</strong> PDF download (gated with email)</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag feature">SEO Engine</span>
+    <h3>📝 Blog</h3>
+    <p>Content hub for organic search traffic and authority.</p>
+    <ul>
+      <li><strong>Categories:</strong> Dental Tips, Treatment Guides, Patient Stories, News</li>
+      <li><strong>Post Template:</strong> Hero image + content + related services CTA</li>
+      <li><strong>Search:</strong> Blog search functionality</li>
+      <li><strong>Author:</strong> Written by AVM Smiles dentists (expertise signal)</li>
+      <li><strong>Social Share:</strong> Share to WhatsApp, Facebook, Instagram</li>
+      <li><strong>CTA Block:</strong> Book appointment banner in every post</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <span class="tag feature">Special</span>
+    <h3>🎉 Offers Page</h3>
+    <p>Promote current deals and seasonal offers.</p>
+    <ul>
+      <li><strong>Grand Opening Special:</strong> Launch offers per location</li>
+      <li><strong>Festival Offers:</strong> Pongal, Diwali, New Year specials</li>
+      <li><strong>Family Packages:</strong> Bundle deals for families</li>
+      <li><strong>Referral Program:</strong> "Refer a friend, get ₹500 off"</li>
+      <li><strong>Countdown Timer:</strong> Creates urgency on time-limited offers</li>
+    </ul>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ============================================ -->
+
+  <!-- TAB 3: SOCIAL MEDIA -->
+
+  <!-- ============================================ -->
+
+  <div class="section" id="social">
+    <div class="section-header">
+      <h2>Social Media Strategy</h2>
+      <p>Platform-specific plans, content calendar, and engagement framework</p>
+    </div>
+
+```
+<div class="social-grid">
+  <div class="social-card instagram">
+    <h4>📸 Instagram</h4>
+    <p><strong>Handle:</strong> @avmsmiles.coimbatore</p>
+    <p style="margin-top: 8px;"><strong>Primary Platform</strong> — Visual storytelling for dental transformations</p>
+    <ul style="list-style: none; margin-top: 10px; font-size: 13px;">
+      <li>→ Reels: Before/after, procedure walkthroughs (3×/week)</li>
+      <li>→ Stories: Daily clinic BTS, patient testimonials, polls</li>
+      <li>→ Carousels: "5 signs you need a root canal" educational posts</li>
+      <li>→ Highlights: Services, Locations, Reviews, Offers, FAQ</li>
+      <li>→ Bio Link: Linktree → Book, Website, WhatsApp, Offers</li>
+    </ul>
+  </div>
+
+  <div class="social-card facebook">
+    <h4>📘 Facebook</h4>
+    <p><strong>Page:</strong> AVM Smiles Coimbatore</p>
+    <p style="margin-top: 8px;"><strong>Community Building</strong> — Reach 35+ age demographic, families</p>
+    <ul style="list-style: none; margin-top: 10px; font-size: 13px;">
+      <li>→ Page: Business listing with all 5 locations</li>
+      <li>→ Posts: Patient stories, offers, educational content (4×/week)</li>
+      <li>→ Groups: "Coimbatore Dental Health Community"</li>
+      <li>→ Events: Grand openings, free dental camps</li>
+      <li>→ Messenger: Auto-reply bot for appointment booking</li>
+    </ul>
+  </div>
+
+  <div class="social-card youtube">
+    <h4>🎬 YouTube</h4>
+    <p><strong>Channel:</strong> AVM Smiles Dental</p>
+    <p style="margin-top: 8px;"><strong>Authority Builder</strong> — Treatment education and clinic credibility</p>
+    <ul style="list-style: none; margin-top: 10px; font-size: 13px;">
+      <li>→ Procedure Explainers: "What happens during an implant?" (2×/month)</li>
+      <li>→ Patient Testimonials: Video stories of real patients</li>
+      <li>→ Doctor Q&A: "Ask the Dentist" series</li>
+      <li>→ Shorts: Quick tips, myth busters (3×/week)</li>
+      <li>→ Embed all videos on website service pages</li>
+    </ul>
+  </div>
+
+  <div class="social-card google">
+    <h4>🔍 Google Business</h4>
+    <p><strong>5 Separate Listings</strong> — One per location</p>
+    <p style="margin-top: 8px;"><strong>Critical for Local SEO</strong> — #1 discovery channel</p>
+    <ul style="list-style: none; margin-top: 10px; font-size: 13px;">
+      <li>→ Complete all profiles: photos, hours, services, description</li>
+      <li>→ Posts: Weekly offers and updates on each listing</li>
+      <li>→ Reviews: Systematic review collection (QR at clinic)</li>
+      <li>→ Q&A: Proactively answer common questions</li>
+      <li>→ Photos: Upload 20+ per location (exterior, interior, team)</li>
+    </ul>
+  </div>
+
+  <div class="social-card whatsapp">
+    <h4>💬 WhatsApp Business</h4>
+    <p><strong>Primary Communication Channel</strong></p>
+    <p style="margin-top: 8px;"><strong>Booking & Follow-up</strong> — Where conversions happen</p>
+    <ul style="list-style: none; margin-top: 10px; font-size: 13px;">
+      <li>→ Business Profile: Full catalog of services + prices</li>
+      <li>→ Quick Replies: Pre-set for booking, pricing, hours</li>
+      <li>→ Broadcast Lists: Segmented by location for offers</li>
+      <li>→ Status: Daily offers, tips, availability updates</li>
+      <li>→ Click-to-WhatsApp: All ads + website CTAs</li>
+    </ul>
+  </div>
+</div>
+
+<!-- CONTENT CALENDAR -->
+<div class="card" style="margin-top: 32px;">
+  <h3>📅 Sample Weekly Content Calendar</h3>
+  <p style="margin-bottom: 16px; color: var(--gray-500);">Repeating content themes for consistent posting across platforms</p>
+  <table class="plan-table">
+    <thead>
+      <tr>
+        <th>Day</th>
+        <th>Instagram</th>
+        <th>Facebook</th>
+        <th>YouTube</th>
+        <th>Google Business</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Monday</strong></td>
+        <td>Reel: "Monday Smile Makeover" before/after</td>
+        <td>Patient success story post</td>
+        <td>—</td>
+        <td>Weekly offer post</td>
+      </tr>
+      <tr>
+        <td><strong>Tuesday</strong></td>
+        <td>Carousel: Dental tip educational</td>
+        <td>Share blog article</td>
+        <td>Short: Quick dental tip</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><strong>Wednesday</strong></td>
+        <td>Story: Clinic BTS + Doctor Q&A</td>
+        <td>Offer/promotion post</td>
+        <td>—</td>
+        <td>Photo upload</td>
+      </tr>
+      <tr>
+        <td><strong>Thursday</strong></td>
+        <td>Reel: Procedure walkthrough</td>
+        <td>Patient testimonial video</td>
+        <td>Full video: Treatment explainer</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><strong>Friday</strong></td>
+        <td>Meme / Fun dental fact</td>
+        <td>Community poll / engagement</td>
+        <td>Short: Myth buster</td>
+        <td>Update hours/offers</td>
+      </tr>
+      <tr>
+        <td><strong>Saturday</strong></td>
+        <td>Patient testimonial reel</td>
+        <td>Weekend offer post</td>
+        <td>—</td>
+        <td>—</td>
+      </tr>
+      <tr>
+        <td><strong>Sunday</strong></td>
+        <td>Story: "Smile of the Week"</td>
+        <td>—</td>
+        <td>Short: Quick tip</td>
+        <td>—</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+<!-- HASHTAG STRATEGY -->
+<div class="card" style="margin-top: 20px;">
+  <h3>#️⃣ Hashtag Strategy</h3>
+  <div style="margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px;">
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#AVMSmiles</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#AVMSmilesCoimbatore</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#CoimbatoreDentist</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#DentalCareCoimbatore</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#SmileMakeover</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#DentalImplants</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#BestDentistCoimbatore</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#AffordableDentalCare</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#YourSmileOurCare</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#OralHealth</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#TeethWhitening</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#ClearAligners</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#Thudiyalur</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#Saravanampatti</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#RSPuram</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#Vadavalli</span>
+    <span style="background: var(--gray-100); padding: 6px 14px; border-radius: 20px; font-size: 13px; font-weight: 500;">#Ganapathy</span>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ============================================ -->
+
+  <!-- TAB 4: SEO -->
+
+  <!-- ============================================ -->
+
+  <div class="section" id="seo">
+    <div class="section-header">
+      <h2>SEO & Local Search Strategy</h2>
+      <p>Dominate "dental clinic near me" searches in Coimbatore</p>
+    </div>
+
+```
+<div class="card-grid cols-2">
+  <div class="card">
+    <div class="card-icon navy">🎯</div>
+    <h3>Primary Keywords (High Intent)</h3>
+    <table class="plan-table">
+      <thead><tr><th>Keyword</th><th>Search Volume</th><th>Difficulty</th></tr></thead>
+      <tbody>
+        <tr><td>dental clinic coimbatore</td><td>~4,400/mo</td><td>Medium</td></tr>
+        <tr><td>best dentist in coimbatore</td><td>~2,900/mo</td><td>Medium</td></tr>
+        <tr><td>dental implants coimbatore</td><td>~1,600/mo</td><td>Low</td></tr>
+        <tr><td>root canal cost coimbatore</td><td>~800/mo</td><td>Low</td></tr>
+        <tr><td>teeth whitening coimbatore</td><td>~600/mo</td><td>Low</td></tr>
+        <tr><td>braces cost coimbatore</td><td>~500/mo</td><td>Low</td></tr>
+        <tr><td>dental clinic near me</td><td>~12,000/mo</td><td>High</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-icon gold">📍</div>
+    <h3>Location Keywords (Per Branch)</h3>
+    <table class="plan-table">
+      <thead><tr><th>Location</th><th>Target Keywords</th></tr></thead>
+      <tbody>
+        <tr><td>Thudiyalur</td><td>dental clinic thudiyalur, dentist near thudiyalur</td></tr>
+        <tr><td>Saravanampatti</td><td>dental clinic saravanampatti, best dentist saravanampatti</td></tr>
+        <tr><td>RS Puram</td><td>dental clinic rs puram coimbatore, dentist rs puram</td></tr>
+        <tr><td>Vadavalli</td><td>dental clinic vadavalli, best dentist vadavalli</td></tr>
+        <tr><td>Ganapathy</td><td>dental clinic ganapathy coimbatore, dentist ganapathy</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-icon green">📝</div>
+    <h3>Blog Content Strategy (Long-Tail SEO)</h3>
+    <p>Publish 2-4 blog posts per month targeting informational searches:</p>
+    <ul>
+      <li>"How much do dental implants cost in Coimbatore? (2026 Guide)"</li>
+      <li>"Braces vs Clear Aligners — Which is right for you?"</li>
+      <li>"10 Signs You Need a Root Canal — Don't Ignore These"</li>
+      <li>"Best dental clinic in Thudiyalur — Why AVM Smiles"</li>
+      <li>"Is teeth whitening safe? Everything you need to know"</li>
+      <li>"How to choose a dentist in Coimbatore"</li>
+      <li>"Dental implant procedure explained step by step"</li>
+      <li>"Affordable dental care in Coimbatore — No compromise"</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-icon purple">🔧</div>
+    <h3>Technical SEO Checklist</h3>
+    <ul>
+      <li><strong>Schema Markup:</strong> LocalBusiness + DentalClinic on every location page</li>
+      <li><strong>Page Speed:</strong> Target &lt;2s load (compress images, lazy load)</li>
+      <li><strong>Mobile First:</strong> 80%+ of Coimbatore searches are mobile</li>
+      <li><strong>Meta Tags:</strong> Unique title + description per page</li>
+      <li><strong>Alt Text:</strong> Descriptive alt text on all clinic/treatment images</li>
+      <li><strong>Sitemap:</strong> Auto-generated XML sitemap submitted to GSC</li>
+      <li><strong>hreflang:</strong> Tamil + English content consideration</li>
+      <li><strong>Internal Linking:</strong> Service → Location cross-links</li>
+      <li><strong>Google Search Console:</strong> Monitor all 5 location pages</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 20px;">
+  <h3>🗺 Google Business Profile Optimization</h3>
+  <p style="margin-bottom: 12px;">Each of the 5 locations needs a fully optimized Google Business Profile:</p>
+  <div class="flow-row">
+    <div class="flow-step">Complete Profile</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">20+ Photos</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Weekly Posts</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Review Collection</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Q&A Answers</div>
+    <span class="flow-arrow">→</span>
+    <div class="flow-step">Top 3 Map Pack 🏆</div>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ============================================ -->
+
+  <!-- TAB 5: MARKETING -->
+
+  <!-- ============================================ -->
+
+  <div class="section" id="marketing">
+    <div class="section-header">
+      <h2>360° Marketing Plan</h2>
+      <p>Digital advertising, offline marketing, partnerships, and growth hacks</p>
+    </div>
+
+```
+<h3 style="font-family: 'DM Serif Display', serif; color: var(--navy); margin-bottom: 16px;">🚀 Phase 1: Grand Opening Blitz (Month 1-2)</h3>
+<div class="card-grid cols-3">
+  <div class="card">
+    <span class="tag priority">Digital Ads</span>
+    <h3>Google Ads</h3>
+    <ul>
+      <li>Search ads: "dental clinic + [location]" keywords</li>
+      <li>Google Maps ads for all 5 locations</li>
+      <li>Call-only ads for mobile users</li>
+      <li>Budget: ₹30,000/month across locations</li>
+      <li>Target: 5 km radius per clinic</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="tag priority">Social Ads</span>
+    <h3>Meta Ads (FB + IG)</h3>
+    <ul>
+      <li>Grand opening announcement — reach campaign</li>
+      <li>Before/after reels — engagement campaign</li>
+      <li>WhatsApp lead gen — "Book Free Consultation"</li>
+      <li>Budget: ₹25,000/month</li>
+      <li>Audience: 25-55, 10 km radius, health interests</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="tag priority">Offline Launch</span>
+    <h3>Ground Marketing</h3>
+    <ul>
+      <li>Signboards: Main + side boards at all 5 locations</li>
+      <li>Pamphlet drops: 5000 per location in 2 km radius</li>
+      <li>Banner stands: Nearby bus stops, junctions</li>
+      <li>Free dental camp: Opening day at each location</li>
+      <li>Auto rickshaw ads: 20 autos, 3 months</li>
+    </ul>
+  </div>
+</div>
+
+<h3 style="font-family: 'DM Serif Display', serif; color: var(--navy); margin: 32px 0 16px;">📈 Phase 2: Growth Engine (Month 3-6)</h3>
+<div class="card-grid cols-2">
+  <div class="card">
+    <span class="tag growth">Partnerships</span>
+    <h3>Strategic Tie-Ups</h3>
+    <ul>
+      <li><strong>IT Companies:</strong> Corporate dental plans for Saravanampatti tech parks (ELCOT, Tidel)</li>
+      <li><strong>Schools:</strong> Free dental check-up camps → parent leads</li>
+      <li><strong>Insurance:</strong> Panel with Bajaj, Star, ICICI, Religare cashless</li>
+      <li><strong>Gyms/Salons:</strong> Cross-promote "complete wellness" packages</li>
+      <li><strong>Pharmacies:</strong> Referral cards at Apollo/MedPlus stores</li>
+      <li><strong>Wedding Planners:</strong> "Bridal Smile Makeover" packages</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="tag growth">Referral System</span>
+    <h3>Word-of-Mouth Engine</h3>
+    <ul>
+      <li><strong>Referral Card:</strong> ₹500 off for referrer + referee</li>
+      <li><strong>Google Review Incentive:</strong> Discount coupon post-review</li>
+      <li><strong>Family Package:</strong> 10% off when 3+ family members register</li>
+      <li><strong>Loyalty Program:</strong> Every 5th visit = free cleaning</li>
+      <li><strong>Patient Ambassador:</strong> Top reviewers get VIP perks</li>
+      <li><strong>WhatsApp Sharing:</strong> "Share this offer" with pre-built message</li>
+    </ul>
+  </div>
+</div>
+
+<h3 style="font-family: 'DM Serif Display', serif; color: var(--navy); margin: 32px 0 16px;">🏆 Phase 3: Market Dominance (Month 6-12)</h3>
+<div class="card-grid cols-3">
+  <div class="card">
+    <span class="tag phase">Authority</span>
+    <h3>Content Leadership</h3>
+    <ul>
+      <li>YouTube channel with 50+ videos</li>
+      <li>Blog with 30+ SEO articles</li>
+      <li>Instagram: 10K+ followers target</li>
+      <li>Local news features and PR</li>
+      <li>Dental health webinars</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="tag phase">Expansion</span>
+    <h3>Franchise Marketing</h3>
+    <ul>
+      <li>Franchise page on website generating leads</li>
+      <li>LinkedIn campaign targeting investors</li>
+      <li>Franchise expos and events</li>
+      <li>Case study: "First 100 Franchisees" program</li>
+      <li>Success stories from existing locations</li>
+    </ul>
+  </div>
+  <div class="card">
+    <span class="tag phase">Scale</span>
+    <h3>Advanced Digital</h3>
+    <ul>
+      <li>Retargeting: Website visitors → IG/FB ads</li>
+      <li>Email marketing: Monthly dental tips newsletter</li>
+      <li>SMS campaigns: Appointment reminders + offers</li>
+      <li>Influencer collabs: Coimbatore lifestyle creators</li>
+      <li>Video testimonials at scale</li>
+    </ul>
+  </div>
+</div>
+
+<div class="card" style="margin-top: 24px;">
+  <h3>🎯 Unique Positioning — "Lowest Price" Strategy</h3>
+  <p>Since AVM Smiles positions as the most affordable dental chain in Coimbatore, the marketing must reinforce this without looking "cheap":</p>
+  <ul>
+    <li><strong>Transparent Pricing on Website:</strong> Menu-style pricing visible on every service page — no one else does this</li>
+    <li><strong>"Price Match Guarantee":</strong> Marketing tagline — "Show us a lower price, we'll match it"</li>
+    <li><strong>EMI Options:</strong> "Dental implants from ₹499/month" — makes premium services accessible</li>
+    <li><strong>Compare & Save:</strong> Infographic comparing AVM prices vs market average</li>
+    <li><strong>Quality Assurance:</strong> Always pair "lowest price" with "no compromise on quality" — ISO certification, imported materials, trained specialists</li>
+  </ul>
+</div>
+```
+
+  </div>
+
+  <!-- ============================================ -->
+
+  <!-- TAB 6: BUDGET -->
+
+  <!-- ============================================ -->
+
+  <div class="section" id="budget">
+    <div class="section-header">
+      <h2>Budget & Implementation Timeline</h2>
+      <p>Month-by-month investment plan and development milestones</p>
+    </div>
+
+```
+<div class="card" style="margin-bottom: 24px;">
+  <h3>💰 Monthly Digital Marketing Budget</h3>
+  <p style="margin-bottom: 20px; color: var(--gray-500);">Recommended monthly spend: ₹1,00,000 – ₹1,50,000</p>
+  
+  <div class="budget-item">
+    <span class="budget-label">Google Ads</span>
+    <div class="budget-bar-bg">
+      <div class="budget-bar-fill" style="width: 30%; background: linear-gradient(90deg, var(--navy), var(--navy-light));">30%</div>
+    </div>
+    <span class="budget-amount">₹30,000</span>
+  </div>
+  <div class="budget-item">
+    <span class="budget-label">Meta Ads (FB/IG)</span>
+    <div class="budget-bar-bg">
+      <div class="budget-bar-fill" style="width: 25%; background: linear-gradient(90deg, #1877f2, #42a5f5);">25%</div>
+    </div>
+    <span class="budget-amount">₹25,000</span>
+  </div>
+  <div class="budget-item">
+    <span class="budget-label">Content Creation</span>
+    <div class="budget-bar-bg">
+      <div class="budget-bar-fill" style="width: 20%; background: linear-gradient(90deg, var(--red), var(--red-light));">20%</div>
+    </div>
+    <span class="budget-amount">₹20,000</span>
+  </div>
+  <div class="budget-item">
+    <span class="budget-label">SEO & Blog Writing</span>
+    <div class="budget-bar-bg">
+      <div class="budget-bar-fill" style="width: 10%; background: linear-gradient(90deg, #2e7d32, #43a047);">10%</div>
+    </div>
+    <span class="budget-amount">₹10,000</span>
+  </div>
+  <div class="budget-item">
+    <span class="budget-label">Offline (Pamphlets/Banners)</span>
+    <div class="budget-bar-bg">
+      <div class="budget-bar-fill" style="width: 10%; background: linear-gradient(90deg, var(--gold), #d4a843);">10%</div>
+    </div>
+    <span class="budget-amount">₹10,000</span>
+  </div>
+  <div class="budget-item">
+    <span class="budget-label">Tools & Software</span>
+    <div class="budget-bar-bg">
+      <div class="budget-bar-fill" style="width: 5%; background: linear-gradient(90deg, #6a1b9a, #8e24aa);">5%</div>
+    </div>
+    <span class="budget-amount">₹5,000</span>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom: 24px;">
+  <h3>🌐 Website Development Budget (One-Time)</h3>
+  <table class="plan-table">
+    <thead><tr><th>Item</th><th>Scope</th><th>Cost Estimate</th></tr></thead>
+    <tbody>
+      <tr><td>Website Design & Development</td><td>12+ pages, responsive, SEO-ready</td><td>₹80,000 – ₹1,50,000</td></tr>
+      <tr><td>Domain + Hosting (Annual)</td><td>avmsmilescoimbatore.com + cloud hosting</td><td>₹5,000 – ₹10,000/yr</td></tr>
+      <tr><td>Logo & Branding Refinement</td><td>Digital-optimized logo, brand kit</td><td>₹10,000 – ₹25,000</td></tr>
+      <tr><td>Professional Photography</td><td>All 5 clinics, team photos, equipment</td><td>₹15,000 – ₹30,000</td></tr>
+      <tr><td>Video Production</td><td>Clinic tour + 3 procedure videos</td><td>₹25,000 – ₹50,000</td></tr>
+      <tr><td>WhatsApp Business API</td><td>Official API with auto-replies</td><td>₹2,000 – ₹5,000/mo</td></tr>
+      <tr><td><strong>Total One-Time Setup</strong></td><td></td><td><strong>₹1.5L – ₹2.7L</strong></td></tr>
+    </tbody>
+  </table>
+</div>
+
+<h3 style="font-family: 'DM Serif Display', serif; color: var(--navy); margin-bottom: 16px;">📅 12-Month Implementation Timeline</h3>
+<div class="timeline">
+  <div class="timeline-item">
+    <span class="tag priority">Week 1-2</span>
+    <h4>Foundation</h4>
+    <p>Register domain, set up hosting, create Google Business Profiles for all 5 locations, set up Instagram/Facebook/YouTube accounts, configure WhatsApp Business.</p>
+  </div>
+  <div class="timeline-item">
+    <span class="tag priority">Week 3-6</span>
+    <h4>Website Build</h4>
+    <p>Design and develop website with all core pages. Professional photoshoots at each location. Set up analytics (GA4 + Meta Pixel). Implement booking system and WhatsApp integration.</p>
+  </div>
+  <div class="timeline-item">
+    <span class="tag feature">Month 2</span>
+    <h4>Launch & Grand Opening Campaign</h4>
+    <p>Website goes live. Grand opening social media blitz. Google Ads + Meta Ads go live. Pamphlet distribution. Free dental camp events at each location. Press releases to local media.</p>
+  </div>
+  <div class="timeline-item">
+    <span class="tag growth">Month 3-4</span>
+    <h4>Content Engine Starts</h4>
+    <p>Begin weekly blog posts. Start YouTube channel with procedure videos. Instagram Reels strategy in full swing. First round of patient testimonial videos. Corporate tie-ups begin.</p>
+  </div>
+  <div class="timeline-item">
+    <span class="tag growth">Month 5-6</span>
+    <h4>Optimization & Scale</h4>
+    <p>Analyze Google Ads ROI, cut low performers, double down on winners. Launch referral program. Implement retargeting campaigns. First 100 Google reviews target per location. SEO starts ranking.</p>
+  </div>
+  <div class="timeline-item">
+    <span class="tag phase">Month 7-12</span>
+    <h4>Market Dominance</h4>
+    <p>SEO pages ranking page 1 for key terms. 10K+ Instagram followers. YouTube channel established. Franchise page generating leads. Influencer collaborations. Email newsletter with 5000+ subscribers. Evaluate expansion to new Coimbatore areas.</p>
+  </div>
+</div>
+```
+
+  </div>
+
+  <!-- ============================================ -->
+
+  <!-- TAB 7: KPIs -->
+
+  <!-- ============================================ -->
+
+  <div class="section" id="kpis">
+    <div class="section-header">
+      <h2>KPIs & Success Metrics</h2>
+      <p>Track these numbers monthly to measure marketing ROI</p>
+    </div>
+
+```
+<div class="metrics-grid">
+  <div class="metric-card">
+    <div class="metric-value" style="color: var(--red);">500+</div>
+    <div class="metric-label">Monthly Website Visitors (Month 3)</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-value">5K+</div>
+    <div class="metric-label">Monthly Visitors (Month 12)</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-value" style="color: var(--gold);">4.5★</div>
+    <div class="metric-label">Google Rating per Location</div>
+  </div>
+  <div class="metric-card">
+    <div class="metric-value">100+</div>
+    <div class="metric-label">Google Reviews per Location</div>
+  </div>
+</div>
+
+<div class="card-grid cols-2">
+  <div class="card">
+    <div class="card-icon navy">📊</div>
+    <h3>Website KPIs</h3>
+    <table class="plan-table">
+      <thead><tr><th>Metric</th><th>Month 3</th><th>Month 6</th><th>Month 12</th></tr></thead>
+      <tbody>
+        <tr><td>Monthly Visitors</td><td>500</td><td>2,000</td><td>5,000+</td></tr>
+        <tr><td>Booking Conversions</td><td>3%</td><td>5%</td><td>7%</td></tr>
+        <tr><td>Avg Session Duration</td><td>1.5 min</td><td>2.5 min</td><td>3+ min</td></tr>
+        <tr><td>Bounce Rate</td><td>60%</td><td>45%</td><td>35%</td></tr>
+        <tr><td>Pages Ranking Top 10</td><td>5</td><td>15</td><td>40+</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-icon red">📱</div>
+    <h3>Social Media KPIs</h3>
+    <table class="plan-table">
+      <thead><tr><th>Platform</th><th>Month 3</th><th>Month 6</th><th>Month 12</th></tr></thead>
+      <tbody>
+        <tr><td>Instagram Followers</td><td>1,000</td><td>4,000</td><td>10,000+</td></tr>
+        <tr><td>Facebook Page Likes</td><td>500</td><td>2,000</td><td>5,000+</td></tr>
+        <tr><td>YouTube Subscribers</td><td>100</td><td>500</td><td>2,000+</td></tr>
+        <tr><td>Monthly IG Reach</td><td>10K</td><td>50K</td><td>150K+</td></tr>
+        <tr><td>WhatsApp Leads/Month</td><td>50</td><td>150</td><td>300+</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-icon green">💰</div>
+    <h3>Business KPIs</h3>
+    <table class="plan-table">
+      <thead><tr><th>Metric</th><th>Month 3</th><th>Month 6</th><th>Month 12</th></tr></thead>
+      <tbody>
+        <tr><td>New Patients/Month (all locations)</td><td>100</td><td>300</td><td>600+</td></tr>
+        <tr><td>Cost per Lead (Google Ads)</td><td>₹300</td><td>₹200</td><td>₹150</td></tr>
+        <tr><td>Cost per Lead (Meta Ads)</td><td>₹150</td><td>₹100</td><td>₹80</td></tr>
+        <tr><td>Patient Retention Rate</td><td>40%</td><td>55%</td><td>70%</td></tr>
+        <tr><td>Referral Rate</td><td>10%</td><td>20%</td><td>30%</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <div class="card-icon gold">🛠</div>
+    <h3>Recommended Tools</h3>
+    <ul>
+      <li><strong>Analytics:</strong> Google Analytics 4 + Search Console</li>
+      <li><strong>Social Management:</strong> Buffer or Later (free tier)</li>
+      <li><strong>Design:</strong> Canva Pro for social media creatives</li>
+      <li><strong>CRM:</strong> HubSpot Free or Zoho CRM</li>
+      <li><strong>Review Management:</strong> Birdeye or NiceJob</li>
+      <li><strong>WhatsApp:</strong> WATI or Interakt for business API</li>
+      <li><strong>Heatmaps:</strong> Hotjar (free tier) for website UX</li>
+      <li><strong>Keyword Research:</strong> Ubersuggest or SEMrush</li>
+    </ul>
+  </div>
+</div>
+```
+
+  </div>
+
+</div>
+
+<script>
+// Tab navigation
+const tabs = document.querySelectorAll('.nav-tab');
+const sections = document.querySelectorAll('.section');
+
+tabs.forEach(tab => {
+  tab.addEventListener('click', () => {
+    tabs.forEach(t => t.classList.remove('active'));
+    sections.forEach(s => s.classList.remove('active'));
+    tab.classList.add('active');
+    document.getElementById(tab.dataset.tab).classList.add('active');
+  });
+});
+</script>
+
+</body>
+</html>
